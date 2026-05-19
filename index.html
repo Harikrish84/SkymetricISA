@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkyMetric ISA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.15),rgba(0,0,0,0.15)),
+    url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:white;
+
+    padding:25px 12px;
+}
+
+.main-container{
+
+    max-width:1000px;
+
+    margin:auto;
+}
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:25px;
+}
+
+.header h1{
+
+    font-size:48px;
+
+    font-weight:600;
+
+    text-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+
+.header p{
+
+    font-size:18px;
+
+    margin-top:8px;
+
+    color:#eaf9ff;
+}
+
+.top-card{
+
+    background:rgba(255,255,255,0.18);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.25);
+
+    border-radius:24px;
+
+    padding:25px;
+
+    width:100%;
+
+    max-width:620px;
+
+    margin:0 auto 45px auto;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.input-title{
+
+    text-align:center;
+
+    font-size:24px;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+    color:#003f88;
+}
+
+.input-box{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:15px;
+
+    outline:none;
+
+    font-size:30px;
+
+    text-align:center;
+
+    font-family:'Orbitron',sans-serif;
+
+    background:white;
+
+    color:#003f88;
+
+    margin-bottom:12px;
+}
+
+.input-sub{
+
+    text-align:center;
+
+    color:#103c5c;
+
+    margin-bottom:20px;
+
+    font-size:14px;
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:linear-gradient(to right,#007BFF,#00BFFF);
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:scale(1.02);
+
+    box-shadow:0 0 20px rgba(0,191,255,0.6);
+}
+
+.result-card{
+
+    background:rgba(0,0,20,0.82);
+
+    border-radius:24px;
+
+    padding:45px 30px 30px 30px;
+
+    box-shadow:0 0 25px rgba(0,0,0,0.35);
+
+    border:2px solid rgba(0,191,255,0.3);
+
+    margin-bottom:30px;
+
+    overflow:visible;
+
+    max-width:850px;
+
+    margin-left:auto;
+
+    margin-right:auto;
+
+    position:relative;
+}
+
+.result-title{
+
+    position:absolute;
+
+    top:-22px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:max-content;
+
+    padding:10px 28px;
+
+    background:#007BFF;
+
+    border-radius:15px;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    z-index:10;
+
+    box-shadow:0 5px 15px rgba(0,123,255,0.4);
+}
+
+#result{
+
+    font-family:'Orbitron',sans-serif;
+
+    color:#00F5FF;
+
+    font-size:22px;
+
+    line-height:2;
+
+    white-space:pre-line;
+
+    text-align:left;
+
+    min-height:320px;
+}
+
+.bottom-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:20px;
+}
+
+.info-card{
+
+    background:rgba(255,255,255,0.2);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:22px;
+
+    padding:22px;
+
+    border:1px solid rgba(255,255,255,0.25);
+}
+
+.info-card h2{
+
+    color:#003f88;
+
+    margin-bottom:16px;
+
+    font-size:24px;
+}
+
+.info-card p{
+
+    line-height:1.9;
+
+    font-size:16px;
+}
+
+.formula{
+
+    font-family:'Times New Roman',serif;
+
+    font-size:24px;
+
+    margin:14px 0;
+}
+
+footer{
+
+    text-align:center;
+
+    margin-top:30px;
+
+    font-size:15px;
+}
+
+@media(max-width:900px){
+
+    .bottom-grid{
+        grid-template-columns:1fr;
+    }
+
+    .header h1{
+        font-size:38px;
+    }
+
+    .header p{
+        font-size:16px;
+    }
+
+    .input-box{
+        font-size:24px;
+    }
+
+    #result{
+        font-size:16px;
+    }
+
+    .formula{
+        font-size:20px;
+    }
+
+    .info-card h2{
+        font-size:22px;
+    }
+
+    .result-title{
+
+        font-size:18px;
+
+        padding:8px 20px;
+
+        top:-18px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="header">
+
+        <h1>✈ SkyMetric ISA</h1>
+
+        <p>International Standard Atmosphere Calculator</p>
+
+    </div>
+
+    <div class="top-card">
+
+        <div class="input-title">
+            INPUT ALTITUDE
+        </div>
+
+        <input
+        type="number"
+        id="altitude"
+        class="input-box"
+        placeholder="12000">
+
+        <div class="input-sub">
+            Enter altitude in meters (0 to 105000 m)
+        </div>
+
+        <button onclick="calculate()">
+            CALCULATE
+        </button>
+
+    </div>
+
+    <div class="result-card">
+
+        <div class="result-title">
+            ATMOSPHERIC PROPERTIES
+        </div>
+
+        <div id="result" tabindex="-1">
+
+ALTITUDE           :   READY
+TEMPERATURE        :   ---
+PRESSURE           :   ---
+DENSITY            :   ---
+SPEED OF SOUND     :   ---
+DYNAMIC VISCOSITY  :   ---
+
+        </div>
+
+    </div>
+
+    <div class="bottom-grid">
+
+        <div class="info-card">
+
+            <h2>ⓘ ABOUT SKYMETRIC ISA</h2>
+
+            <p>
+
+                SkyMetric ISA is a professional aerospace engineering utility designed to calculate atmospheric properties based on the International Standard Atmosphere (ISA) model.
+
+                <br><br>
+
+                The calculator computes temperature, pressure, density, speed of sound, and dynamic viscosity for a given altitude using standard atmospheric equations widely used in aerospace engineering, propulsion studies, CFD simulations, and flight mechanics.
+
+            </p>
+
+        </div>
+
+        <div class="info-card">
+
+            <h2>∑ FORMULAS USED</h2>
+
+            <div class="formula">
+                T = T<sub>b</sub> + a(h − h<sub>b</sub>)
+            </div>
+
+            <div class="formula">
+                P = P<sub>b</sub>(T/T<sub>b</sub>)<sup>−g₀/aR</sup>
+            </div>
+
+            <div class="formula">
+                P = P<sub>b</sub>e<sup>−g₀(h−h<sub>b</sub>)/RT<sub>b</sub></sup>
+            </div>
+
+            <div class="formula">
+                ρ = P / RT
+            </div>
+
+            <div class="formula">
+                a = √γRT
+            </div>
+
+            <div class="formula">
+                μ = 1.458 × 10<sup>−6</sup>T<sup>3/2</sup> / (T + 110.4)
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 SkyMetric ISA | Aerospace Engineering Utility
+    </footer>
+
+</div>
+
+<script>
+
+async function typeWriterEffect(element, text, speed = 8){
+
+    element.innerHTML = "";
+
+    for(let i = 0; i < text.length; i++){
+
+        element.innerHTML += text.charAt(i);
+
+        element.scrollTop = element.scrollHeight;
+
+        await new Promise(resolve => setTimeout(resolve, speed));
+    }
+}
+
+async function calculate(){
+
+    const altitude = parseFloat(
+        document.getElementById("altitude").value
+    );
+
+    if(isNaN(altitude)){
+
+        alert("Please enter a valid altitude.");
+
+        return;
+    }
+
+    document.querySelector(".result-card").scrollIntoView({
+
+        behavior:"smooth",
+
+        block:"center"
+    });
+
+    const resultElement = document.getElementById("result");
+
+    await typeWriterEffect(
+
+        resultElement,
+
+`INITIALIZING ATMOSPHERIC MODEL...
+
+LOADING ISA LAYERS...
+
+COMPUTING FLUID PARAMETERS...
+
+GENERATING RESULTS...
+
+
+`,
+
+        18
+    );
+
+    const R = 287.05;
+    const g0 = 9.80665;
+    const gamma = 1.4;
+
+    let P = 101325;
+    let T = 288.16;
+
+    const layers = [
+
+        [0, 11000, -0.0065],
+        [11000, 25000, 0.0],
+        [25000, 47000, 0.003],
+        [47000, 53000, 0.0],
+        [53000, 79000, -0.0045],
+        [79000, 90000, 0.0],
+        [90000, 105000, 0.004]
+
+    ];
+
+    let rho = 1.225;
+
+    for(let i = 0; i < layers.length; i++){
+
+        const [b, t, a] = layers[i];
+
+        let h = (altitude > t)
+            ? (t - b)
+            : (altitude - b);
+
+        if(a === 0){
+
+            P *= Math.exp(
+                -g0 * h / (R * T)
+            );
+
+        }else{
+
+            const T_new = T + a * h;
+
+            P *= Math.pow(
+                (T_new / T),
+                (-g0 / (a * R))
+            );
+
+            T = T_new;
+        }
+
+        rho = P / (R * T);
+
+        if(altitude <= t) break;
+    }
+
+    const soundSpeed = Math.sqrt(
+        gamma * R * T
+    );
+
+    const mu = 1.458e-6 * Math.pow(T, 1.5) / (T + 110.4);
+
+    const resultText =
+
+`ALTITUDE           :   ${altitude.toFixed(2)} m
+
+TEMPERATURE        :   ${T.toFixed(2)} K
+
+PRESSURE           :   ${P.toExponential(2)} Pa
+
+DENSITY            :   ${rho.toFixed(5)} kg/m³
+
+SPEED OF SOUND     :   ${soundSpeed.toFixed(2)} m/s
+
+DYNAMIC VISCOSITY  :   ${mu.toExponential(2)} kg/ms`;
+
+    await typeWriterEffect(
+
+        resultElement,
+
+        resultText,
+
+        4
+    );
+}
+
+</script>
+
+</body>
+
+</html>
